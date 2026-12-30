@@ -78,7 +78,7 @@ Pages contain at most 24 items. Metadata is fetched only for files in the reques
 
 ## Bluesky ingestion
 
-The scheduled workflow searches the public Bluesky App View for `#bunnyalert` every 15 minutes. It imports direct image embeds and images in record-with-media embeds from `cdn.bsky.app`, then applies the same processing and storage path as direct uploads. Sidecar source URIs prevent duplicates, and overlapping workflow runs are serialized.
+The scheduled workflow searches the public Bluesky App View for `#bunnyalert` every 5 minutes. It imports direct image embeds and images in record-with-media embeds from `cdn.bsky.app`, then applies the same processing and storage path as direct uploads. Sidecar source URIs prevent duplicates, and overlapping workflow runs are serialized.
 
 Run it manually with:
 
