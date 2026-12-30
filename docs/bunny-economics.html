@@ -173,15 +173,20 @@
             (source: a farmer we met once, vibes-based estimate).
         </div>
         <div class="assumption">
-            <strong>Axiom 2:</strong> Exactly <em>p</em> = 1% of the global bunny population actively posts to 4bun.
-            The other 99% are "lurkers" (they prefer to hop silently).
+            <strong>Axiom 2:</strong> Exactly <em>p</em> = 1% of the global <strong>human</strong> population actively posts
+            bunny photos to 4bun. The bunnies themselves remain uninvolved in the business side,
+            as is traditional. The other 99% of humans are "lurkers" (they prefer to scroll silently).
         </div>
         <div class="assumption">
             <strong>Axiom 3:</strong> Every human on Earth will eventually want to look at these bunnies.
             This is not an assumption, it is a <em>law of nature</em>.
         </div>
+        <div class="assumption">
+            <strong>Axiom 4:</strong> Bunnies are the <em>content supply</em>; humans are the <em>posters and viewers</em>.
+            No bunny has ever held a smartphone. This is the central modeling insight of this paper.
+        </div>
 
-        <h2>2. The Bunny Multiplication Function</h2>
+        <h2>2. The Bunny Multiplication Function (Content Supply Side)</h2>
         <div class="equation">
             B(t+1) = B(t) + k · B(t−τ) · e<sup>−λt</sup> + φ · ∇<sup>2</sup>B(t) + ζ(t)
             <span class="eq-label">(2.1)</span>
@@ -197,38 +202,55 @@
             <span class="eq-label">(2.3)</span>
         </div>
         <div style="font-size:0.9em; color:#666; margin:8px 0;">
-            where F<sub>t</sub> is the t-th Fibonacci number, because — and we cannot stress this enough —
-            <strong>bunnies invented the Fibonacci sequence</strong>. Fibonacci just wrote it down.
+            where B(t) = total photographable bunny content at time t, and F<sub>t</sub> is the t-th Fibonacci number,
+            because — and we cannot stress this enough — <strong>bunnies invented the Fibonacci sequence</strong>.
+            Fibonacci just wrote it down.
         </div>
 
-        <h2>3. Posting Rate Convergence</h2>
+        <h2>3. Human Posting Rate Convergence (Demand Side)</h2>
         <div class="equation">
-            P(t) = p · B(t) · (1 − e<sup>−αt</sup>) + β · ∂B/∂t · log<sub>10</sub>(B(t))
+            P(t) = p · H(t) · (1 − e<sup>−αt</sup>) + β · ∂H/∂t · log<sub>10</sub>(B(t))
             <span class="eq-label">(3.1)</span>
         </div>
-        <div class="equation">
-            lim<sub>t→∞</sub> P(t)/B(t) = p = 0.01 &nbsp;&nbsp;⇒&nbsp;&nbsp;
-            <strong>1% posting rate is a stable equilibrium</strong> (Q.E.D., obviously)
+        <div class="equation" style="font-size:0.95em;">
+            where H(t) = global human population (≈ 8.1 × 10<sup>9</sup>, slowly growing, unlike B(t)),
+            and α = human onboarding rate. Note that P(t) depends on <strong>H(t), not B(t)</strong>:
+            humans post the photos; bunnies merely provide the material, wittingly or otherwise.
             <span class="eq-label">(3.2)</span>
+        </div>
+        <div class="equation">
+            Posts(t) = min( p · H(t), &nbsp; c · B(t) ) &nbsp;&nbsp;←&nbsp;&nbsp; <strong>The Fundamental Constraint</strong>:
+            you cannot photograph more bunnies than exist, and you cannot post more than humans allow.
+            <span class="eq-label">(3.3)</span>
+        </div>
+        <div class="equation">
+            lim<sub>t→∞</sub> P(t)/H(t) = p = 0.01 &nbsp;&nbsp;⇒&nbsp;&nbsp;
+            <strong>1% human posting rate is a stable equilibrium</strong> (Q.E.D., obviously)
+            <span class="eq-label">(3.4)</span>
         </div>
 
         <h2>4. Projected Timeline to Total Internet Dominion</h2>
+        <div style="font-size:0.9em; color:#666; margin:8px 0;">
+            Active human posters per month. Bunny content supply B(t) grows fast enough to keep up
+            until Month 8, at which point Eq. (3.3) binds and the model enters uncharted territory.
+        </div>
         <div class="chart">
-            <div class="bar-row"><div class="bar-label">Month 1</div><div class="bar" style="width:8px;"><span>2.4K bunnies</span></div></div>
-            <div class="bar-row"><div class="bar-label">Month 2</div><div class="bar" style="width:20px;"><span>15K bunnies</span></div></div>
-            <div class="bar-row"><div class="bar-label">Month 3</div><div class="bar" style="width:55px;"><span>89K bunnies</span></div></div>
-            <div class="bar-row"><div class="bar-label">Month 4</div><div class="bar" style="width:130px;"><span>524K bunnies</span></div></div>
-            <div class="bar-row"><div class="bar-label">Month 5</div><div class="bar" style="width:280px;"><span>3.1M bunnies</span></div></div>
-            <div class="bar-row"><div class="bar-label">Month 6</div><div class="bar" style="width:480px;"><span>18M bunnies</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 1</div><div class="bar" style="width:8px;"><span>2.4K posters</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 2</div><div class="bar" style="width:20px;"><span>15K posters</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 3</div><div class="bar" style="width:55px;"><span>89K posters</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 4</div><div class="bar" style="width:130px;"><span>524K posters</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 5</div><div class="bar" style="width:280px;"><span>3.1M posters</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 6</div><div class="bar" style="width:480px;"><span>18M posters</span></div></div>
             <div class="bar-row"><div class="bar-label">Month 7</div><div class="bar" style="width:640px;"><span>⚠️ 108M — exceeds Google</span></div></div>
-            <div class="bar-row"><div class="bar-label">Month 8</div><div class="bar" style="width:700px;"><span>🚨 642M — planet has run out of bunnies</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 8</div><div class="bar" style="width:700px;"><span>🚨 642M posters — 8% of humanity; bunnies file a complaint</span></div></div>
         </div>
 
         <h2>5. Revenue Projection (Conservative Estimate)</h2>
         <table>
             <tr><th>Metric</th><th>Month 6</th><th>Month 7</th><th>Month 8</th></tr>
-            <tr><td>Monthly active bunnies</td><td>18M</td><td>108M</td><td>642M</td></tr>
-            <tr><td>Human visitors (1 human = 4.7 bunnies)</td><td>3.8M</td><td>23M</td><td>137M</td></tr>
+            <tr><td>Monthly active posters (human)</td><td>18M</td><td>108M</td><td>642M</td></tr>
+            <tr><td>Bunny content required (@ 4.7 bunnies per poster)</td><td>85M</td><td>508M</td><td>3.0B</td></tr>
+            <tr><td>Human visitors (lurkers included)</td><td>3.8M</td><td>23M</td><td>137M</td></tr>
             <tr><td>Rank among world websites</td><td>#14</td><td>#1 🏆</td><td>#1 (uncontested)</td></tr>
             <tr><td>Ad revenue @ $0.02/bunny-view</td><td>$2.1M</td><td>$48M</td><td><strong>$2.4B</strong></td></tr>
             <tr><td>Bunny-related merchandise</td><td>$0.4M</td><td>$11M</td><td><strong>$890M</strong></td></tr>
@@ -248,9 +270,11 @@
             <span class="eq-label">(6.1)</span>
         </div>
         <div style="font-size:0.95em;">
-            The only identified risk is <strong>global carrot shortage</strong> (probability: 12%),
-            which our models show would merely slow growth to <em>only</em> $1.1B by Month 8.
-            We consider this an acceptable downside scenario.
+            The only identified risks are <strong>global carrot shortage</strong> (probability: 12%),
+            which our models show would merely slow growth to <em>only</em> $1.1B by Month 8,
+            and <strong>content supply bottleneck</strong> (Eq. 3.3 binding), in which case humans
+            would be forced to photograph the <em>same</em> bunnies repeatedly. Early tests suggest
+            the community would consider this "a feature." We consider both acceptable downside scenarios.
         </div>
 
         <div class="disclaimer">
