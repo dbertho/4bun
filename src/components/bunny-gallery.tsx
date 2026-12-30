@@ -87,18 +87,16 @@ export function BunnyGallery() {
   return (
     <div className="site-shell">
       <header className="site-header">
-        <Link className="brand" href="/" aria-label="4bun home">
-          <Image src="/favicon.svg" alt="" width="40" height="40" />
-          <span>4bun</span>
-        </Link>
+        <div className="brand-group">
+          <Link className="brand" href="/" aria-label="4bun home">
+            <Image src="/favicon.svg" alt="" width="40" height="40" />
+            <span>4bun</span>
+          </Link>
+          <h1 className="eyebrow header-tagline">A fresh supply of bunnies</h1>
+        </div>
         <UploadDialog onUploaded={handleUploaded} />
       </header>
       <main>
-        <section className="hero" aria-labelledby="page-title">
-          <p className="eyebrow">A little corner of the internet</p>
-          <h1 id="page-title">A fresh supply<br />of bunnies.</h1>
-          <p className="hero-copy">Shared by people who looked up and saw something wonderful.</p>
-        </section>
         {notice && (
           <div className="notice" role="status">
             <span>{notice}</span>
