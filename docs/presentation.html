@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4bun — How It Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dd 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .header h1 {
+            font-size: 2.8em;
+            color: #2d1a0e;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .header p {
+            font-size: 1.2em;
+            color: #8b5a3c;
+        }
+        .diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+        }
+        .section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .section-title {
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #b08060;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .box {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: 0 4px 20px rgba(180, 120, 80, 0.12);
+            text-align: center;
+            min-width: 180px;
+            border: 2px solid transparent;
+            transition: transform 0.2s;
+        }
+        .box:hover { transform: translateY(-4px); }
+        .box .icon { font-size: 2.5em; margin-bottom: 10px; }
+        .box .label { font-weight: 600; color: #2d1a0e; font-size: 1.05em; margin-bottom: 4px; }
+        .box .sub { font-size: 0.85em; color: #a08070; line-height: 1.4; }
+        .box.highlight {
+            border-color: #ff9a6b;
+            background: linear-gradient(135deg, #fff 0%, #fff8f5 100%);
+        }
+        .arrow {
+            font-size: 2em;
+            color: #d4a088;
+            flex-shrink: 0;
+        }
+        .arrow-down {
+            font-size: 1.8em;
+            color: #d4a088;
+        }
+        .sources {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #b08060;
+            font-size: 0.95em;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        .badge {
+            display: inline-block;
+            background: #ff9a6b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .badge.green { background: #6bbf8a; }
+        .badge.blue { background: #6b9aff; }
+        @media (max-width: 800px) {
+            .diagram { flex-direction: column; }
+            .arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐰 4bun</h1>
+        <p>A fresh supply of bunnies — here's how it works</p>
+    </div>
+
+    <div class="diagram">
+        <!-- Sources -->
+        <div class="section">
+            <div class="section-title">Where bunnies come from</div>
+            <div class="sources">
+                <div class="box">
+                    <div class="icon">📤</div>
+                    <div class="label">Direct Upload</div>
+                    <div class="sub">Anyone shares a photo<br/>from their phone or computer</div>
+                </div>
+                <div class="box">
+                    <div class="icon">🦋</div>
+                    <div class="label">Bluesky #bunnyalert</div>
+                    <div class="sub">Auto-imported every 5 min<br/>from posts tagged #bunnyalert</div>
+                    <span class="badge blue">Automated</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <!-- Processing -->
+        <div class="section">
+            <div class="section-title">We make them shine</div>
+            <div class="box highlight">
+                <div class="icon">✨</div>
+                <div class="label">Optimize</div>
+                <div class="sub">Resize to 1200px<br/>Convert to fast-loading JPEG<br/>Strip private metadata</div>
+                <span class="badge">Automatic</span>
+            </div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <!-- Storage -->
+        <div class="section">
+            <div class="section-title">Safe & sound</div>
+            <div class="box">
+                <div class="icon">🗄️</div>
+                <div class="label">GitHub Storage</div>
+                <div class="sub">Free, reliable, versioned<br/>Backed by GitHub's infrastructure</div>
+                <span class="badge green">$0 hosting cost</span>
+            </div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <!-- Delivery -->
+        <div class="section">
+            <div class="section-title">Delivered fast</div>
+            <div class="box">
+                <div class="icon">⚡</div>
+                <div class="label">Global CDN</div>
+                <div class="sub">Images served from<br/>GitHub's worldwide network</div>
+            </div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <!-- Users -->
+        <div class="section">
+            <div class="section-title">Enjoyed by all</div>
+            <div class="box highlight">
+                <div class="icon">😊</div>
+                <div class="label">Happy Visitors</div>
+                <div class="sub">Beautiful, fast gallery<br/>on any device, anywhere</div>
+                <span class="badge">4bun.org</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <strong>Why this matters:</strong> By using GitHub as our storage layer and Vercel for hosting,
+        4bun runs at near-zero infrastructure cost while staying fast, reliable, and infinitely scalable —
+        letting us focus on what matters: more bunnies. 🐇
+    </div>
+</body>
+</html>
