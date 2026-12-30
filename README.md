@@ -7,6 +7,7 @@ A single-page community gallery for bunny photos. Direct uploads and Bluesky pos
 - Newest-first infinite scrolling with stable timestamp cursors and a manual load-more fallback.
 - Responsive square crops: two columns on small phones, at most three on mobile, and two to six as the viewport grows on desktop.
 - Accessible drag-and-drop and file-picker upload dialog. Only the image is required.
+- Browser-side JPEG compression for direct uploads over 4 MiB, with clear format, network, and HTTP error messages.
 - Noto Sans from Google Fonts, including Arabic, Devanagari, Hebrew, Japanese, Korean, Chinese, and Thai families.
 - Scheduled Bluesky ingestion with duplicate detection and links to original posts.
 - Server-only `UPLOAD_TOKEN`; credentials are never sent to the browser.
