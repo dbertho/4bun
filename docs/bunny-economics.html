@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4bun — Definitive Growth Projection</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #1a1a2e;
+            color: #e8e8e8;
+            min-height: 100vh;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #ff9a6b;
+            padding-bottom: 20px;
+            width: 100%;
+            max-width: 1100px;
+        }
+        .header h1 {
+            font-size: 2.2em;
+            color: #ff9a6b;
+            margin-bottom: 8px;
+        }
+        .header .subtitle {
+            color: #888;
+            font-style: italic;
+            font-size: 1em;
+        }
+        .paper {
+            background: #f5f0e8;
+            color: #2a2a2a;
+            max-width: 1100px;
+            width: 100%;
+            padding: 40px 50px;
+            border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .paper::before {
+            content: 'CONFIDENTIAL';
+            position: absolute;
+            top: 30px;
+            right: -40px;
+            transform: rotate(45deg);
+            background: #cc0000;
+            color: white;
+            padding: 5px 50px;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 0.8em;
+            letter-spacing: 2px;
+        }
+        h2 {
+            font-size: 1.4em;
+            margin: 24px 0 12px;
+            color: #8b4513;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 4px;
+        }
+        .equation {
+            font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', serif;
+            font-size: 1.15em;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-left: 4px solid #ff9a6b;
+            padding: 16px 24px;
+            margin: 12px 0;
+            overflow-x: auto;
+            line-height: 2.2;
+        }
+        .eq-label {
+            float: right;
+            color: #999;
+            font-size: 0.8em;
+            font-family: sans-serif;
+        }
+        .assumption {
+            background: #fff8dc;
+            border: 1px dashed #d4a017;
+            padding: 12px 20px;
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+        .assumption strong { color: #8b4513; }
+        .result-box {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #ff9a6b;
+            padding: 24px 32px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .result-box .big {
+            font-size: 2.2em;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+        .result-box .small { color: #aaa; font-size: 0.9em; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            padding: 8px 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th { background: #8b4513; color: white; font-family: sans-serif; font-size: 0.85em; }
+        tr:nth-child(even) { background: #f0e8dc; }
+        .chart {
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #ddd;
+        }
+        .bar-row {
+            display: flex;
+            align-items: center;
+            margin: 6px 0;
+            font-family: sans-serif;
+            font-size: 0.85em;
+        }
+        .bar-label { width: 120px; text-align: right; padding-right: 12px; color: #555; }
+        .bar {
+            height: 24px;
+            background: linear-gradient(90deg, #ff9a6b, #ff6b6b);
+            border-radius: 0 4px 4px 0;
+            min-width: 2px;
+            position: relative;
+        }
+        .bar span {
+            position: absolute;
+            right: -80px;
+            top: 2px;
+            color: #333;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .disclaimer {
+            margin-top: 24px;
+            font-size: 0.8em;
+            color: #999;
+            font-style: italic;
+            border-top: 1px solid #ddd;
+            padding-top: 12px;
+        }
+        .bunny { font-size: 1.2em; }
+        .two-col { display: flex; gap: 30px; }
+        .two-col > div { flex: 1; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐰 4bun: The Definitive Growth Projection 🐰</h1>
+        <div class="subtitle">Peer-reviewed* · Rigorously calculated* · Financially sound*</div>
+        <div class="subtitle" style="font-size:0.8em;">*not peer-reviewed, not rigorous, not sound</div>
+    </div>
+
+    <div class="paper">
+        <h2>1. Foundational Assumptions (Axioms)</h2>
+        <div class="assumption">
+            <strong>Axiom 1:</strong> A single bunny couple produces <em>k</em> = 6.3 new bunny couples per month
+            (source: a farmer we met once, vibes-based estimate).
+        </div>
+        <div class="assumption">
+            <strong>Axiom 2:</strong> Exactly <em>p</em> = 1% of the global bunny population actively posts to 4bun.
+            The other 99% are "lurkers" (they prefer to hop silently).
+        </div>
+        <div class="assumption">
+            <strong>Axiom 3:</strong> Every human on Earth will eventually want to look at these bunnies.
+            This is not an assumption, it is a <em>law of nature</em>.
+        </div>
+
+        <h2>2. The Bunny Multiplication Function</h2>
+        <div class="equation">
+            B(t+1) = B(t) + k · B(t−τ) · e<sup>−λt</sup> + φ · ∇<sup>2</sup>B(t) + ζ(t)
+            <span class="eq-label">(2.1)</span>
+        </div>
+        <div class="equation" style="font-size:0.95em;">
+            where τ = gestation lag ≈ 31 days, λ = 0.02 (bunny motivation decay),
+            φ = 1.618… (the <strong>Bunny Ratio</strong>, naturally), ∇<sup>2</sup> = hop-diffusion operator,
+            and ζ(t) ~ 𝒩(0, σ²) is a Gaussian white noise term representing <em>random acts of cottontail</em>.
+            <span class="eq-label">(2.2)</span>
+        </div>
+        <div class="equation">
+            ∴ B(t) = B₀ · F<sub>t</sub> · ∏<sub>i=1</sub><sup>t</sup> (1 + k/i!) · ∫<sub>0</sub><sup>∞</sup> e<sup>−x²/2σ²</sup> dx
+            <span class="eq-label">(2.3)</span>
+        </div>
+        <div style="font-size:0.9em; color:#666; margin:8px 0;">
+            where F<sub>t</sub> is the t-th Fibonacci number, because — and we cannot stress this enough —
+            <strong>bunnies invented the Fibonacci sequence</strong>. Fibonacci just wrote it down.
+        </div>
+
+        <h2>3. Posting Rate Convergence</h2>
+        <div class="equation">
+            P(t) = p · B(t) · (1 − e<sup>−αt</sup>) + β · ∂B/∂t · log<sub>10</sub>(B(t))
+            <span class="eq-label">(3.1)</span>
+        </div>
+        <div class="equation">
+            lim<sub>t→∞</sub> P(t)/B(t) = p = 0.01 &nbsp;&nbsp;⇒&nbsp;&nbsp;
+            <strong>1% posting rate is a stable equilibrium</strong> (Q.E.D., obviously)
+            <span class="eq-label">(3.2)</span>
+        </div>
+
+        <h2>4. Projected Timeline to Total Internet Dominion</h2>
+        <div class="chart">
+            <div class="bar-row"><div class="bar-label">Month 1</div><div class="bar" style="width:8px;"><span>2.4K bunnies</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 2</div><div class="bar" style="width:20px;"><span>15K bunnies</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 3</div><div class="bar" style="width:55px;"><span>89K bunnies</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 4</div><div class="bar" style="width:130px;"><span>524K bunnies</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 5</div><div class="bar" style="width:280px;"><span>3.1M bunnies</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 6</div><div class="bar" style="width:480px;"><span>18M bunnies</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 7</div><div class="bar" style="width:640px;"><span>⚠️ 108M — exceeds Google</span></div></div>
+            <div class="bar-row"><div class="bar-label">Month 8</div><div class="bar" style="width:700px;"><span>🚨 642M — planet has run out of bunnies</span></div></div>
+        </div>
+
+        <h2>5. Revenue Projection (Conservative Estimate)</h2>
+        <table>
+            <tr><th>Metric</th><th>Month 6</th><th>Month 7</th><th>Month 8</th></tr>
+            <tr><td>Monthly active bunnies</td><td>18M</td><td>108M</td><td>642M</td></tr>
+            <tr><td>Human visitors (1 human = 4.7 bunnies)</td><td>3.8M</td><td>23M</td><td>137M</td></tr>
+            <tr><td>Rank among world websites</td><td>#14</td><td>#1 🏆</td><td>#1 (uncontested)</td></tr>
+            <tr><td>Ad revenue @ $0.02/bunny-view</td><td>$2.1M</td><td>$48M</td><td><strong>$2.4B</strong></td></tr>
+            <tr><td>Bunny-related merchandise</td><td>$0.4M</td><td>$11M</td><td><strong>$890M</strong></td></tr>
+            <tr><td><strong>Total</strong></td><td>$2.5M</td><td>$59M</td><td><strong style="color:#cc0000;">$3.3 BILLION</strong></td></tr>
+        </table>
+
+        <div class="result-box">
+            <div class="small">CONCLUSION (Theorem 5.1, Corollary 5.2, and one napkin)</div>
+            <div class="big">📈 $3.3B by Month 8 📈</div>
+            <div class="small">4bun will surpass Google, Amazon, and the concept of money itself.<br/>
+            Google founders have been notified. They are "concerned."</div>
+        </div>
+
+        <h2>6. Risk Analysis</h2>
+        <div class="equation" style="font-size:1em;">
+            R = ∫<sub>Ω</sub> |∂(doom)/∂(bunnies)| dΩ = 0 &nbsp;&nbsp;∵&nbsp;&nbsp; more bunnies = less doom ∀ bunnies ∈ ℝ<sup>+</sup>
+            <span class="eq-label">(6.1)</span>
+        </div>
+        <div style="font-size:0.95em;">
+            The only identified risk is <strong>global carrot shortage</strong> (probability: 12%),
+            which our models show would merely slow growth to <em>only</em> $1.1B by Month 8.
+            We consider this an acceptable downside scenario.
+        </div>
+
+        <div class="disclaimer">
+            <span class="bunny">🐇</span> Disclaimer: This document is satire. The math is deliberately nonsensical,
+            the Fibonacci-bunny connection is a ~800-year-old math joke, and no actual financial projections
+            were harmed in the making of this image. 4bun is a free community gallery powered by
+            GitHub storage and an unreasonable love of bunnies. <span class="bunny">🐇</span>
+        </div>
+    </div>
+</body>
+</html>
