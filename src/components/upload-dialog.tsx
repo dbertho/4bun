@@ -3,6 +3,11 @@
 import { useRef, useState } from 'react';
 import type { DragEvent, FormEvent } from 'react';
 import {
+  browserImageCompressionAdapter,
+  compressImageForUpload,
+} from '@/lib/image-compression';
+import { readUploadResponse } from '@/lib/upload-response';
+import {
   MAX_CAPTION_LENGTH,
   MAX_UPLOAD_BYTES,
   MAX_USER_NAME_LENGTH,
@@ -13,10 +18,6 @@ type UploadDialogProps = {
   onUploaded: (item: BunnyImage) => void;
 };
 
-type UploadError = {
-  error?: string;
-};
-
 export function UploadDialog({ onUploaded }: UploadDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -25,6 +26,7 @@ export function UploadDialog({ onUploaded }: UploadDialogProps) {
   const [caption, setCaption] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isCompressing, setIsCompressing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   function resetForm() {
@@ -34,6 +36,7 @@ export function UploadDialog({ onUploaded }: UploadDialogProps) {
     setCaption('');
     setError(null);
     setIsDragging(false);
+    setIsCompressing(false);
   }
 
   function openDialog() {
@@ -78,26 +81,33 @@ export function UploadDialog({ onUploaded }: UploadDialogProps) {
       return;
     }
 
+    const website = String(new FormData(event.currentTarget).get('website') ?? '');
     setIsSubmitting(true);
     setError(null);
-    const body = new FormData();
-    body.append('file', file);
-    body.append('userName', userName);
-    body.append('caption', caption);
-    body.append('website', String(new FormData(event.currentTarget).get('website') ?? ''));
 
     try {
+      setIsCompressing(true);
+      const uploadFile = await compressImageForUpload(file, browserImageCompressionAdapter);
+      setIsCompressing(false);
+      const body = new FormData();
+      body.append('file', uploadFile);
+      body.append('userName', userName);
+      body.append('caption', caption);
+      body.append('website', website);
+
       const response = await fetch('/api/bunnies', { method: 'POST', body });
-      const payload = await response.json() as UploadError & { item?: BunnyImage };
-      if (!response.ok || !payload.item) {
-        throw new Error(payload.error || 'The bunny could not be shared. Please try again.');
-      }
-      onUploaded(payload.item);
+      const item = await readUploadResponse(response);
+      onUploaded(item);
       dialogRef.current?.close();
       resetForm();
     } catch (uploadError) {
-      setError(uploadError instanceof Error ? uploadError.message : 'Upload failed. Please try again.');
+      if (uploadError instanceof TypeError) {
+        setError('The upload could not reach the server. Check your connection and try again.');
+      } else {
+        setError(uploadError instanceof Error ? uploadError.message : 'Upload failed. Please try again.');
+      }
     } finally {
+      setIsCompressing(false);
       setIsSubmitting(false);
     }
   }
@@ -204,9 +214,9 @@ export function UploadDialog({ onUploaded }: UploadDialogProps) {
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
             {error && <p className="form-error" role="alert">{error}</p>}
-            <p className="upload-note">Photos are resized, converted to JPG, and stripped of metadata before upload.</p>
+            <p className="upload-note">Large photos are optimized to 4 MB in your browser. Every photo is resized, converted to JPG, and stripped of metadata before storage.</p>
             <button className="button button-primary submit-button" type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Sharing your bunny…' : 'Share the bunny'}
+              {isCompressing ? 'Optimizing photo…' : isSubmitting ? 'Sharing your bunny…' : 'Share the bunny'}
             </button>
           </form>
         </div>
