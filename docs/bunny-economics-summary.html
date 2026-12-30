@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4bun — Executive Summary</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dd 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 32px;
+        }
+        .header { text-align: center; margin-bottom: 36px; }
+        .header h1 { font-size: 2.4em; color: #2d1a0e; font-weight: 700; margin-bottom: 6px; }
+        .header p { font-size: 1.1em; color: #8b5a3c; }
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .stat {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 32px;
+            box-shadow: 0 4px 20px rgba(180, 120, 80, 0.12);
+            text-align: center;
+            min-width: 200px;
+        }
+        .stat .number { font-size: 2.2em; font-weight: 800; color: #ff6b4a; margin-bottom: 4px; }
+        .stat .label { font-size: 0.9em; color: #8b5a3c; line-height: 1.4; }
+        .stat.hero {
+            background: linear-gradient(135deg, #2d1a0e 0%, #4a2c1a 100%);
+        }
+        .stat.hero .number { color: #ff9a6b; }
+        .stat.hero .label { color: #d4b8a8; }
+        .model {
+            background: white;
+            border-radius: 16px;
+            padding: 28px 36px;
+            box-shadow: 0 4px 20px rgba(180, 120, 80, 0.12);
+            max-width: 1060px;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+        .model h2 {
+            font-size: 0.85em;
+            font-weight: 700;
+            color: #b08060;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+        .model-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .model-box { text-align: center; min-width: 0; flex: 1; }
+        .model-box .icon { font-size: 2em; margin-bottom: 6px; }
+        .model-box .title { font-weight: 700; color: #2d1a0e; margin-bottom: 4px; }
+        .model-box .desc { font-size: 0.85em; color: #a08070; line-height: 1.45; }
+        .model-arrow { font-size: 1.6em; color: #d4a088; }
+        .equation {
+            margin-top: 20px;
+            text-align: center;
+            font-family: 'Cambria Math', Georgia, serif;
+            font-size: 1.05em;
+            background: #fff8f5;
+            border: 1px solid #ffd9c7;
+            border-radius: 10px;
+            padding: 14px 20px;
+            color: #2d1a0e;
+        }
+        .equation .note { display: block; font-family: -apple-system, sans-serif; font-size: 0.8em; color: #a08070; margin-top: 6px; }
+        .risks {
+            display: flex;
+            gap: 16px;
+            max-width: 1060px;
+            width: 100%;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .risk {
+            flex: 1;
+            min-width: 280px;
+            background: #fff8dc;
+            border: 1px dashed #d4a017;
+            border-radius: 12px;
+            padding: 16px 22px;
+            font-size: 0.9em;
+            color: #6b5410;
+            line-height: 1.5;
+        }
+        .risk strong { color: #8b4513; }
+        .footer {
+            text-align: center;
+            color: #b08060;
+            font-size: 0.8em;
+            font-style: italic;
+            max-width: 640px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐰 4bun — Executive Summary</h1>
+        <p>Projected path to the #1 website on Earth and $3.3B in revenue</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="number">1%</div>
+            <div class="label">of humans posting<br/>is all it takes</div>
+        </div>
+        <div class="stat">
+            <div class="number">Month 7</div>
+            <div class="label">4bun becomes the<br/>#1 website in the world 🏆</div>
+        </div>
+        <div class="stat">
+            <div class="number">642M</div>
+            <div class="label">active human posters<br/>by Month 8 (8% of humanity)</div>
+        </div>
+        <div class="stat hero">
+            <div class="number">$3.3B</div>
+            <div class="label">projected revenue<br/>by Month 8 (conservative)</div>
+        </div>
+    </div>
+
+    <div class="model">
+        <h2>The Model (peer-reviewed*)</h2>
+        <div class="model-flow">
+            <div class="model-box">
+                <div class="icon">🐇</div>
+                <div class="title">Bunnies multiply</div>
+                <div class="desc">Content supply grows exponentially.<br/>Bunnies invented the Fibonacci sequence.</div>
+            </div>
+            <div class="model-arrow">→</div>
+            <div class="model-box">
+                <div class="icon">📱</div>
+                <div class="title">Humans post</div>
+                <div class="desc">1% of humanity photographs<br/>and shares. No bunny has ever<br/>held a smartphone.</div>
+            </div>
+            <div class="model-arrow">→</div>
+            <div class="model-box">
+                <div class="icon">😊</div>
+                <div class="title">Everyone watches</div>
+                <div class="desc">Wanting to look at bunnies<br/>is a law of nature,<br/>not an assumption.</div>
+            </div>
+            <div class="model-arrow">→</div>
+            <div class="model-box">
+                <div class="icon">💰</div>
+                <div class="title">Revenue happens</div>
+                <div class="desc">$0.02 per bunny-view.<br/>Google founders<br/>are "concerned."</div>
+            </div>
+        </div>
+        <div class="equation">
+            Posts(t) = min( 1% × Humans(t), &nbsp;Bunnies(t) )
+            <span class="note">The Fundamental Constraint: you cannot photograph more bunnies than exist, and you cannot post more than humans allow.</span>
+        </div>
+    </div>
+
+    <div class="risks">
+        <div class="risk">
+            <strong>⚠️ Risk 1 — Carrot shortage</strong> (12% probability): growth slows to <em>only</em> $1.1B by Month 8. Acceptable downside.
+        </div>
+        <div class="risk">
+            <strong>⚠️ Risk 2 — Content bottleneck:</strong> humans forced to photograph the <em>same</em> bunnies repeatedly. Early tests suggest the community would consider this "a feature."
+        </div>
+    </div>
+
+    <div class="footer">
+        *Not peer-reviewed, not rigorous, not sound. This document is satire — the math is deliberately
+        nonsensical and no actual financial projections were harmed. 4bun is a free community gallery
+        powered by GitHub storage and an unreasonable love of bunnies. 🐇
+    </div>
+</body>
+</html>
