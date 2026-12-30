@@ -37,13 +37,14 @@ async function downloadImage(url: string): Promise<Buffer> {
 }
 
 function logImportError(uri: string, error: unknown): void {
-  const status = typeof error === 'object' && error !== null && 'status' in error && typeof error.status === 'number'
-    ? ` (HTTP ${error.status})`
-    : '';
-  console.error(`Could not import ${uri}${status}`);
+  const message = error instanceof Error ? error.message : 'Unknown error';
+  console.error(`Could not import ${uri}: ${message}`);
 }
 
 async function main() {
+  if (!process.env.UPLOAD_TOKEN) {
+    throw new Error('UPLOAD_TOKEN is required in GitHub Actions secrets for Bluesky imports.');
+  }
   const provider = new BlueskyProvider();
   const [posts, knownSources] = await Promise.all([
     provider.fetchLatestPosts(),
@@ -88,9 +89,7 @@ async function main() {
 }
 
 main().catch((error: unknown) => {
-  const message = error instanceof Error && error.message.includes('BLUESKY_IMPORT_LIMIT')
-    ? error.message
-    : 'Bluesky import failed. Check the service status and repository credential.';
-  console.error(message);
+  const message = error instanceof Error ? error.message : 'Unknown error';
+  console.error(`Bluesky import failed: ${message}`);
   process.exitCode = 1;
 });

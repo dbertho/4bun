@@ -93,7 +93,7 @@ export class BlueskyProvider implements SocialProvider {
   readonly name = 'bluesky';
 
   async fetchLatestPosts(): Promise<SocialPost[]> {
-    const url = new URL('https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts');
+    const url = new URL('https://api.bsky.app/xrpc/app.bsky.feed.searchPosts');
     url.searchParams.set('q', '#bunnyalert');
     url.searchParams.set('limit', '100');
     url.searchParams.set('sort', 'latest');

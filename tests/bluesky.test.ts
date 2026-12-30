@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { parseBlueskyPosts } from '@/lib/social/bluesky';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { BlueskyProvider, parseBlueskyPosts } from '@/lib/social/bluesky';
 
 const image = {
   fullsize: 'https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:alice/bafy-image@jpeg',
@@ -16,6 +16,10 @@ const post = {
   record: { text: 'A garden visitor #bunnyalert' },
   embed: { $type: 'app.bsky.embed.images#view', images: [image] },
 };
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('Bluesky ingestion', () => {
   it('copies attribution and caption and creates a unique source URI', () => {
@@ -51,5 +55,28 @@ describe('Bluesky ingestion', () => {
 
   it('rejects an unsupported API response', () => {
     expect(() => parseBlueskyPosts({})).toThrow('Bluesky returned an unsupported response.');
+  });
+
+  it('searches the working public App View endpoint', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ posts: [] }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(new BlueskyProvider().fetchLatestPosts()).resolves.toEqual([]);
+    const url = fetchMock.mock.calls[0][0] as URL;
+    expect(url.origin).toBe('https://api.bsky.app');
+    expect(url.pathname).toBe('/xrpc/app.bsky.feed.searchPosts');
+    expect(url.searchParams.get('q')).toBe('#bunnyalert');
+    expect(url.searchParams.get('limit')).toBe('100');
+    expect(url.searchParams.get('sort')).toBe('latest');
+  });
+
+  it('surfaces the HTTP status when search fails', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('Forbidden', { status: 403 })));
+    await expect(new BlueskyProvider().fetchLatestPosts()).rejects.toThrow(
+      'Bluesky search returned HTTP 403.',
+    );
   });
 });
